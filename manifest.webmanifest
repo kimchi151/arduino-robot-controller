@@ -1,0 +1,11 @@
+{
+  "name": "Field Drive Robot Controller",
+  "short_name": "Field Drive",
+  "description": "HC-05 Arduino 로봇카 및 서보 컨트롤러",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b100e",
+  "theme_color": "#0b100e",
+  "orientation": "portrait",
+  "icons": []
+}
