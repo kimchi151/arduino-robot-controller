@@ -250,7 +250,7 @@ $('#commandForm').addEventListener('submit', (event) => {
   const command = commandInput.value.trim().toUpperCase();
   if (!command) return;
 
-  const valid = /^(F|B|L|R|S|Z|P(?:1\d\d|200)|[XY](?:(?:\d|[1-9]\d|1[0-7]\d|180)|CW|CCW|S))$/.test(command);
+  const valid = /^(F|B|L|R|S|Z|P(?:1\d\d|200)|[XYT](?:(?:\d|[1-9]\d|1[0-7]\d|180)|CW|CCW|S))$/.test(command);
   if (!valid) {
     appendLog('system', `지원하지 않는 명령: ${command}`);
     return;
@@ -297,14 +297,18 @@ function bindRange(rangeSelector, outputSelector, prefix, suffix = '') {
 bindRange('#speedRange', '#speedValue', 'P');
 bindRange('#servoX', '#servoXValue', 'X', '°');
 bindRange('#servoY', '#servoYValue', 'Y', '°');
+bindRange('#servoT', '#servoTValue', 'T', '°');
 
 $('#centerServos').addEventListener('click', () => {
   $('#servoX').value = 90;
   $('#servoY').value = 90;
+  $('#servoT').value = 90;
   $('#servoXValue').textContent = '90°';
   $('#servoYValue').textContent = '90°';
+  $('#servoTValue').textContent = '90°';
   sendCommand('X90', mode === 'serial');
   sendCommand('Y90', mode === 'serial');
+  sendCommand('T90', mode === 'serial');
 });
 
 $('#stopServos').addEventListener('click', () => {
@@ -315,8 +319,8 @@ $$('.angle-presets button').forEach((button) => {
   button.addEventListener('click', () => {
     const axis = button.closest('.angle-presets').dataset.axis;
     const angle = Number(button.dataset.angle);
-    const range = axis === 'X' ? $('#servoX') : $('#servoY');
-    const output = axis === 'X' ? $('#servoXValue') : $('#servoYValue');
+    const range = axis === 'X' ? $('#servoX') : axis === 'Y' ? $('#servoY') : $('#servoT');
+    const output = axis === 'X' ? $('#servoXValue') : axis === 'Y' ? $('#servoYValue') : $('#servoTValue');
     range.value = angle;
     output.textContent = `${angle}°`;
     sendCommand(`${axis}${angle}`, mode === 'serial');

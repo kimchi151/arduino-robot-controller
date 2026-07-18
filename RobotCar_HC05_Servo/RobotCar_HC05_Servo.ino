@@ -8,8 +8,10 @@ AF_DCMotor leftFront(2);   // M2: 좌측 전방
 AF_DCMotor leftRear(3);    // M3: 좌측 후방
 AF_DCMotor rightRear(4);   // M4: 우측 후방
 
-// HC-05: TXD -> A0, RXD <- A1(전압분배기 필요)
-SoftwareSerial bluetooth(A0, A1); // Arduino RX, TX
+// HC-05 단방향 수신: HC-05 TXD -> A0
+// A2는 SoftwareSerial에 필요한 미사용 TX 핀으로 HC-05에는 연결하지 않습니다.
+// A1은 세 번째 서보의 신호핀으로 사용합니다.
+SoftwareSerial bluetooth(A0, A2); // Arduino RX, 미사용 TX
 
 const bool RF_REVERSED = false;
 const bool LF_REVERSED = false;
@@ -150,6 +152,7 @@ private:
 // 보정값: 실제 회전량을 측정해서 마지막 숫자를 조정하세요.
 TimedAngleServo servo1(9, 90, 60, 120, 180.0f);  // D9
 TimedAngleServo servo2(10, 90, 60, 120, 180.0f); // D10
+TimedAngleServo servo3(A1, 90, 60, 120, 180.0f); // A1
 
 void setAllSpeed(uint8_t value) {
   rightFront.setSpeed(value);
@@ -212,7 +215,13 @@ void executeCommand(String command) {
       else if (command == "YS") servo2.stop();
       else servo2.moveTo(constrain(command.substring(1).toInt(), 0, 180));
       break;
-    case 'Z': servo1.stop(); servo2.stop(); break;
+    case 'T':
+      if (command == "TCW") servo3.runClockwise();
+      else if (command == "TCCW") servo3.runCounterClockwise();
+      else if (command == "TS") servo3.stop();
+      else servo3.moveTo(constrain(command.substring(1).toInt(), 0, 180));
+      break;
+    case 'Z': servo1.stop(); servo2.stop(); servo3.stop(); break;
   }
 }
 
@@ -234,11 +243,12 @@ void setup() {
 
   servo1.begin(90);
   servo2.begin(90);
+  servo3.begin(90);
 
   setAllSpeed(driveSpeed);
   stopMotors();
 
-  Serial.println(F("Robot ready: F/B/L/R/S, P100-200, X/Y angle, X/Y CW/CCW/S, Z"));
+  Serial.println(F("Robot ready: F/B/L/R/S, P100-200, X/Y/T angle, X/Y/T CW/CCW/S, Z"));
 }
 
 void loop() {
@@ -246,4 +256,5 @@ void loop() {
   readCommands(bluetooth, btLine);
   servo1.update();
   servo2.update();
+  servo3.update();
 }

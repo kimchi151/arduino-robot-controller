@@ -204,6 +204,32 @@ h1 {
 .servo-key-id { color: var(--acid); font: 900 20px/1 ui-monospace, Consolas, monospace; }
 .servo-jog-key.is-active { transform: translateY(5px); color: var(--ink); border-color: var(--acid); background: var(--acid); box-shadow: 0 2px 0 #080c0a; }
 .servo-jog-key.is-active .servo-key-id, .servo-jog-key.is-active small { color: var(--ink); }
+.servo3-jog-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 1fr;
+  align-items: stretch;
+  gap: 7px;
+  margin: 2px 0 17px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.servo3-label { display: flex; flex-direction: column; justify-content: center; }
+.servo3-label strong { color: var(--acid); font: 900 20px/1 ui-monospace, Consolas, monospace; }
+.servo3-label small { margin-top: 5px; color: var(--muted); font-size: 9px; }
+.servo3-jog-button {
+  min-height: 54px;
+  border: 1px solid rgba(184,242,56,.38);
+  border-radius: 11px;
+  color: var(--paper);
+  background: var(--panel-2);
+  touch-action: none;
+  box-shadow: 0 4px 0 #080c0a;
+}
+.servo3-jog-button strong, .servo3-jog-button small { display: block; }
+.servo3-jog-button strong { font-size: 11px; }
+.servo3-jog-button small { margin-top: 4px; color: var(--muted); font-size: 9px; }
+.servo3-jog-button.is-active { transform: translateY(3px); color: var(--ink); border-color: var(--acid); background: var(--acid); box-shadow: 0 1px 0 #080c0a; }
+.servo3-jog-button.is-active small { color: var(--ink); }
 .stop-mark { width: 20px; height: 20px; background: var(--danger); border-radius: 4px; }
 
 .range-row { padding-top: 4px; }
@@ -217,7 +243,7 @@ input[type="range"] { width: 100%; height: 34px; margin: 2px 0; accent-color: va
 .arm-actions { display: flex; align-items: center; gap: 5px; }
 .danger-button { color: var(--paper); border: 1px solid rgba(255,101,79,.5); background: transparent; }
 .serial-section { padding-bottom: 14px; }
-.command-reference { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 16px 0; }
+.command-reference { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 16px 0; }
 .command-reference button {
   min-height: 48px;
   padding: 7px 4px;

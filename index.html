@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b100e">
   <meta name="description" content="HC-05 기반 Arduino 로봇카 및 서보 컨트롤러">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
   <title>Field Drive — Robot Controller</title>
 </head>
 <body>
@@ -59,6 +59,7 @@
         <button type="button" data-example="P150">P150 <small>속도</small></button>
         <button type="button" data-example="X90">X90 <small>서보 1</small></button>
         <button type="button" data-example="Y90">Y90 <small>서보 2</small></button>
+        <button type="button" data-example="T90">T90 <small>서보 3</small></button>
       </div>
 
       <div id="serialLog" class="serial-log" role="log" aria-live="polite">
@@ -113,6 +114,16 @@
         </button>
       </div>
 
+      <div class="servo3-jog-row">
+        <div class="servo3-label"><strong>S3</strong><small>A1 수동회전</small></div>
+        <button class="servo3-jog-button servo-jog-key" data-axis="T" data-jog="CW" type="button">
+          <strong>시계방향</strong><small>누르는 동안 회전</small>
+        </button>
+        <button class="servo3-jog-button servo-jog-key" data-axis="T" data-jog="CCW" type="button">
+          <strong>반시계방향</strong><small>누르는 동안 회전</small>
+        </button>
+      </div>
+
       <div class="range-row speed-row">
         <div class="range-meta">
           <label for="speedRange">주행 출력</label>
@@ -129,7 +140,7 @@
         <span class="section-index">02</span>
         <div>
           <h2 id="armTitle">로봇팔</h2>
-          <p>360° 연속회전 서보 × 2 · 시간 기반 가상각도</p>
+          <p>360° 연속회전 서보 × 3 · D9 / D10 / A1</p>
         </div>
         <div class="arm-actions">
           <button id="stopServos" class="text-button danger-button" type="button">서보 정지</button>
@@ -156,7 +167,6 @@
           </div>
         </div>
       </div>
-
       <div class="servo-control">
         <div class="servo-id">
           <span>AXIS Y</span>
@@ -170,6 +180,25 @@
           <input id="servoY" type="range" min="0" max="180" value="90">
           <div class="range-scale"><span>0°</span><span>90°</span><span>180°</span></div>
           <div class="angle-presets" data-axis="Y">
+            <button type="button" data-angle="0">0°</button><button type="button" data-angle="45">45°</button>
+            <button type="button" data-angle="90">90°</button><button type="button" data-angle="135">135°</button>
+            <button type="button" data-angle="180">180°</button>
+          </div>
+        </div>
+      </div>
+      <div class="servo-control">
+        <div class="servo-id">
+          <span>AXIS T</span>
+          <strong>SERVO 03</strong>
+        </div>
+        <div class="servo-range">
+          <div class="range-meta">
+            <label for="servoT">A1 목표 가상각도</label>
+            <output id="servoTValue">90°</output>
+          </div>
+          <input id="servoT" type="range" min="0" max="180" value="90">
+          <div class="range-scale"><span>0°</span><span>90°</span><span>180°</span></div>
+          <div class="angle-presets" data-axis="T">
             <button type="button" data-angle="0">0°</button><button type="button" data-angle="45">45°</button>
             <button type="button" data-angle="90">90°</button><button type="button" data-angle="135">135°</button>
             <button type="button" data-angle="180">180°</button>
@@ -199,6 +228,6 @@
     <p>HC-05가 없을 때는 PC Chrome에서 Arduino USB 직렬 포트를 선택해 시험할 수 있습니다.</p>
   </dialog>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
